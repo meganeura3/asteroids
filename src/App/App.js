@@ -54,16 +54,27 @@ function App() {
   }
 
   const findAsteroids = async () => {
-    try {
+  try {
+    let finalResponse = null
+
+    for (let i = 0; i < 25; i++) {
       const response = await getAsteroids([asteroidDate])
+
       if (response) {
+        finalResponse = response
         setAsteroids(response.near_earth_objects[asteroidDate])
       }
-    } catch (error) {
-      setError(error)
     }
-    isLoading(false)
+
+    if (finalResponse) {
+      setAsteroids(finalResponse.near_earth_objects[asteroidDate])
+    }
+  } catch (error) {
+    setError(error)
   }
+
+  isLoading(false)
+}
 
   return (
     <div className="App">
